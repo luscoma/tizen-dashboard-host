@@ -1,0 +1,5 @@
+# By default ignore everything here and require force adding
+# this basically functions as a dist directory
+*
+
+
