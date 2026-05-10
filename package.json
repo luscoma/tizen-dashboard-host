@@ -1,6 +1,6 @@
 {
-  "name": "tizen-dashboard-loader",
-  "version": "0.5.0",
+  "name": "tizen-dashboard-host",
+  "version": "0.6.0",
   "scripts": {
     "package": "tizen package -t wgt -o ./tizen/dist -- tizen",
     "install": "tizen install -s $TV_IP:26101 -n ./tizen/dist/Dashboard.wgt",
