@@ -1,35 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>Tizen Dashboard Loader</title>
-  <style>
-    #boot-msg { position:fixed; top:0; left:0; right:0; padding:20px; background:#111; color:#fff; font:18px monospace; z-index:9999; white-space:pre-wrap; word-break:break-all; }
-  </style>
-  <script>
-    window.__errors = [];
-    function showError(msg) {
-      window.__errors.push(msg);
-      var el = document.getElementById('boot-msg');
-      if (!el) { el = document.createElement('div'); el.id = 'boot-msg'; document.body.appendChild(el); }
-      el.textContent = window.__errors.join('\n\n');
-    }
-    window.onerror = function(msg, src, line, col, err) {
-      showError('ERROR: ' + msg + '\n' + src + ':' + line + ':' + col + (err && err.stack ? '\n' + err.stack : ''));
-    };
-    window.addEventListener('unhandledrejection', function(e) {
-      showError('UNHANDLED REJECTION: ' + (e.reason && e.reason.stack ? e.reason.stack : String(e.reason)));
-    });
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Dashboard</title>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-  <div id="boot-msg">Dashboard loading...</div>
-  <script>
-    var el = document.getElementById('boot-msg');
-    if (!window.__errors.length) {
-      window.location.href="http://homeassistant.lan:8123/dashboard-family/today?kiosk";
-    }
-  </script>
+<div id="splash">Loading dashboard…<br><small id="target"></small><br><small>Press RED for settings</small></div>
+<iframe id="dash" allow="autoplay; fullscreen"></iframe>
+<div id="settings">
+  <div class="title">Dashboard settings</div>
+  <input id="url" type="url" spellcheck="false" placeholder="https://homeassistant.local:8123/lovelace/0?kiosk">
+  <div id="list"></div>
+  <small>UP/DOWN move · ENTER changes / saves (ENTER on the URL opens the keyboard) · BACK or RED closes without saving</small>
+  <small id="status"></small>
+</div>
+<video id="keepawake" muted loop playsinline></video>
+<script src="app.js"></script>
 </body>
 </html>

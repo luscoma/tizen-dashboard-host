@@ -1,0 +1,14 @@
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#eee;font-family:sans-serif}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:36px;text-align:center}
+#splash small{font-size:24px;color:#aaa}
+#dash{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#000}
+#settings{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:30px;background:#101820;z-index:10}
+#settings .title{font-size:40px;margin-bottom:10px}
+#list{width:80%}
+#settings input{width:80%;font:28px monospace;padding:12px;background:#fff;color:#000;border:3px solid #888;border-radius:6px}
+#settings button{display:block;width:100%;font-size:28px;padding:12px 20px;margin:5px auto;background:#2a3a4a;color:#fff;border:3px solid #456;border-radius:8px;text-align:left}
+#settings button.go{background:#1f4a2a}
+#settings button:focus,#settings input:focus{outline:none;border-color:#f2aa4c;background:#4a3a1a}
+#settings input:focus{background:#fff8e0}
+#settings small{font-size:22px;color:#aaa;margin-top:8px;max-width:80%;text-align:center}
+#keepawake{position:fixed;right:0;bottom:0;width:1px;height:1px;opacity:.01;pointer-events:none}

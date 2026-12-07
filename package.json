@@ -1,10 +1,14 @@
 {
   "name": "tizen-dashboard-host",
-  "version": "0.6.0",
+  "version": "1.1.0",
   "scripts": {
     "package": "tizen package -t wgt -o ./tizen/dist -- tizen",
-    "install": "tizen install -s $TV_IP:26101 -n ./tizen/dist/Dashboard.wgt",
+    "tv-install": "tizen install -s $TV_IP:26101 -n ./tizen/dist/Dashboard.wgt",
     "tv": "tizen run -s $TV_IP:26101 -p SIuSt5bqs8.dashboard",
-    "deploy": "bun run package && bun run install && bun run tv"
+    "deploy": "bun run package && bun run tv-install && bun run tv",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
   }
 }
